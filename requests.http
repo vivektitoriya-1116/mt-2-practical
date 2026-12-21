@@ -1,0 +1,41 @@
+@base = http://localhost:3000
+
+### Add a student (expect 201)
+# @name create
+POST {{base}}/students
+Content-Type: application/json
+
+{ "name": "Asha", "rollNo": "101", "course": "CSE", "marks": 85 }
+
+### Same rollNo again (expect 409)
+POST {{base}}/students
+Content-Type: application/json
+
+{ "name": "Ravi", "rollNo": "101", "course": "CSE", "marks": 70 }
+
+### Marks above 100 (expect 400)
+POST {{base}}/students
+Content-Type: application/json
+
+{ "name": "Ravi", "rollNo": "102", "course": "CSE", "marks": 120 }
+
+### List all students (expect 200)
+GET {{base}}/students
+
+### Get one student (expect 200)
+GET {{base}}/students/{{create.response.body.$._id}}
+
+### Invalid id (expect 400)
+GET {{base}}/students/123
+
+### Update marks (expect 200)
+PUT {{base}}/students/{{create.response.body.$._id}}
+Content-Type: application/json
+
+{ "marks": 92 }
+
+### Delete (expect 200)
+DELETE {{base}}/students/{{create.response.body.$._id}}
+
+### Get the deleted student (expect 404)
+GET {{base}}/students/{{create.response.body.$._id}}
